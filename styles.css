@@ -1,0 +1,296 @@
+/* ==========================================================================
+   AVIGNON — design
+   Direcție: manuscris papal iluminat. Pergament cald, vermillion de inițială,
+   aur vechi. Titlu display masiv. Numerele obiectivelor = inițiale iluminate.
+   ========================================================================== */
+
+:root{
+  --ink:#241c14;
+  --ink-soft:#5b4d3c;
+  --parch:#f4ecdc;      /* pergament deschis */
+  --parch-deep:#e9ddc4; /* pergament mediu */
+  --vellum:#fbf6ea;     /* card */
+  --gold:#b08529;
+  --gold-soft:#cdb06a;
+  --verm:#9d2417;       /* vermillion / roșu de inițială */
+  --verm-bright:#c0392b;
+  --night:#1c1812;
+  --line:#d8c9a6;
+  --shadow:0 18px 50px -24px rgba(40,28,12,.55);
+  --maxw:1180px;
+  --serif:"Spectral", Georgia, serif;
+  --display:"Cormorant Garamond", Georgia, serif;
+  --sans:"Archivo", system-ui, sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:var(--parch);
+  font-family:var(--serif); font-size:18px; line-height:1.7;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(176,133,41,.07), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(157,36,23,.06), transparent 45%);
+}
+img{max-width:100%; display:block}
+a{color:var(--verm)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; min-height:92vh; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  padding:5rem 1.5rem 4rem; overflow:hidden;
+  background:
+    linear-gradient(180deg, rgba(28,24,18,.62), rgba(28,24,18,.74)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Avignon,%20Palais%20des%20Papes%20depuis%20Tour%20Philippe%20le%20Bel%20by%20JM%20Rosier.jpg?width=1600") center/cover fixed;
+  color:#f6eede;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  box-shadow:inset 0 0 160px 30px rgba(20,14,8,.7);
+}
+.hero-eyebrow{
+  font-family:var(--sans); letter-spacing:.42em; text-transform:uppercase;
+  font-size:.72rem; font-weight:600; color:var(--gold-soft);
+  margin-bottom:1.4rem; z-index:1;
+}
+.hero h1{
+  font-family:var(--display); font-weight:600; font-size:clamp(4rem,16vw,11rem);
+  line-height:.86; margin:0; letter-spacing:.01em; z-index:1;
+  text-shadow:0 6px 40px rgba(0,0,0,.5);
+}
+.hero .accent{color:var(--gold-soft); font-style:italic; display:block; font-weight:500;
+  font-size:clamp(1.6rem,5vw,3rem); margin-top:.6rem;}
+.hero-lede{
+  max-width:620px; margin:2rem auto 0; font-size:1.18rem; color:#eaddc6;
+  font-style:italic; z-index:1;
+}
+.hero-scroll{
+  margin-top:2.6rem; z-index:1; font-family:var(--sans); font-size:.74rem;
+  letter-spacing:.3em; text-transform:uppercase; color:var(--gold-soft);
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+}
+.hero-scroll span{font-size:1.4rem; animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+
+/* ---------- INTRO ---------- */
+.intro{max-width:760px; margin:0 auto; padding:5rem 1.5rem 2rem}
+.intro .kicker{
+  font-family:var(--sans); letter-spacing:.3em; text-transform:uppercase;
+  font-size:.72rem; color:var(--gold); font-weight:600; margin-bottom:1rem;
+}
+.intro h2{font-family:var(--display); font-size:2.7rem; font-weight:600; margin:.2rem 0 1.4rem; line-height:1.05}
+.intro p{margin:0 0 1.1rem}
+.intro .pull{
+  border-left:3px solid var(--verm); padding:.4rem 0 .4rem 1.3rem; margin:1.8rem 0;
+  font-style:italic; color:var(--ink-soft); font-size:1.15rem;
+}
+
+/* ---------- MAP ---------- */
+.map-section{max-width:var(--maxw); margin:2.5rem auto; padding:0 1.5rem}
+.map-section .sec-label{
+  font-family:var(--sans); letter-spacing:.3em; text-transform:uppercase;
+  font-size:.72rem; color:var(--gold); font-weight:600; text-align:center; margin-bottom:.4rem;
+}
+.map-section h2{font-family:var(--display); font-size:2.3rem; text-align:center; margin:.1rem 0 1.4rem; font-weight:600}
+#map{
+  height:480px; border-radius:14px; box-shadow:var(--shadow);
+  border:1px solid var(--line); background:var(--parch-deep);
+}
+.map-hint{text-align:center; font-family:var(--sans); font-size:.78rem; color:var(--ink-soft); margin-top:.7rem}
+.pin{display:grid; place-items:center}
+.pin span{
+  width:30px; height:30px; border-radius:50% 50% 50% 4px; transform:rotate(45deg);
+  background:var(--verm); color:#fff; display:grid; place-items:center;
+  font-family:var(--sans); font-weight:700; font-size:.85rem;
+  box-shadow:0 4px 12px rgba(0,0,0,.4); border:2px solid #f4ecdc;
+}
+.pin span::after{content:attr(data-n)}
+.pin span{transform:rotate(0)} /* keep number upright */
+.pin-active span{background:var(--gold); transform:scale(1.22); transition:.3s}
+
+/* ---------- LAYOUT WRAPPER (content + sidebar) ---------- */
+.shell{max-width:var(--maxw); margin:0 auto; padding:0 1.5rem;
+  display:grid; grid-template-columns:1fr 280px; gap:2.5rem; align-items:start}
+.content{min-width:0}
+
+/* ---------- SIDEBAR / PLANNER ---------- */
+#planner{
+  position:sticky; top:1.5rem; background:var(--vellum);
+  border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.plan-head{
+  background:var(--night); color:#f3e8d2; padding:1.1rem 1.2rem .9rem;
+}
+.plan-head .ph-top{display:flex; justify-content:space-between; align-items:baseline}
+.plan-head h3{font-family:var(--sans); font-size:.72rem; letter-spacing:.26em;
+  text-transform:uppercase; margin:0; color:var(--gold-soft); font-weight:600}
+#plan-clock{font-family:var(--display); font-size:1.7rem; font-weight:600; line-height:1; color:#fff}
+#plan-status{font-size:.92rem; line-height:1.5; margin:.7rem 0 .2rem; color:#eadcc2}
+#plan-status b{color:#fff}
+.plan-bar{height:6px; background:rgba(255,255,255,.14); border-radius:99px; margin-top:.8rem; overflow:hidden}
+#plan-bar-fill{height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--verm-bright)); transition:width .6s ease}
+#plan-left{font-family:var(--sans); font-size:.74rem; letter-spacing:.04em; margin-top:.5rem; color:var(--gold-soft); text-align:right}
+
+#plan-list{list-style:none; margin:0; padding:.5rem; max-height:none}
+.plan-item{margin:.12rem 0}
+.plan-jump{
+  width:100%; display:grid; grid-template-columns:auto 1fr; gap:.1rem .7rem;
+  align-items:center; background:none; border:0; cursor:pointer; text-align:left;
+  padding:.55rem .6rem; border-radius:9px; color:var(--ink); font-family:var(--serif);
+  transition:background .2s;
+}
+.plan-jump:hover{background:var(--parch-deep)}
+.plan-time{grid-row:span 2; font-family:var(--sans); font-weight:700; font-size:.82rem;
+  color:var(--ink-soft); width:42px}
+.plan-name{font-size:.96rem; line-height:1.2}
+.plan-dur{font-family:var(--sans); font-size:.68rem; color:var(--gold); letter-spacing:.04em}
+.plan-item.done .plan-jump{opacity:.42}
+.plan-item.done .plan-name{text-decoration:line-through}
+.plan-item.now .plan-jump{background:var(--parch-deep); box-shadow:inset 3px 0 0 var(--verm)}
+.plan-item.now .plan-name{font-weight:600}
+.plan-item.soon .plan-jump{box-shadow:inset 3px 0 0 var(--gold-soft)}
+.plan-item.viewing .plan-jump{background:#f0e6cf}
+
+/* ---------- LANDMARKS ---------- */
+.content > h2.list-head{
+  font-family:var(--display); font-size:2.3rem; font-weight:600; margin:1rem 0 .2rem;
+}
+.content > p.list-sub{font-family:var(--sans); font-size:.82rem; letter-spacing:.04em;
+  color:var(--ink-soft); margin:0 0 1.5rem}
+
+.landmark{
+  background:var(--vellum); border:1px solid var(--line); border-radius:16px;
+  padding:1.7rem 1.8rem 2rem; margin-bottom:2.2rem; box-shadow:var(--shadow);
+  scroll-margin-top:1.2rem;
+}
+.lm-head{display:flex; align-items:flex-start; gap:1.1rem; flex-wrap:wrap}
+.lm-num{
+  font-family:var(--display); font-weight:600; font-size:2.9rem; line-height:.9;
+  color:var(--verm); background:linear-gradient(160deg,#fff7e6,#f0deb6);
+  border:1.5px solid var(--gold-soft); border-radius:10px;
+  width:64px; height:64px; display:grid; place-items:center; flex:none;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.5);
+}
+.lm-title{flex:1; min-width:200px}
+.lm-tag{font-family:var(--sans); font-size:.68rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--gold); font-weight:600}
+.lm-title h2{font-family:var(--display); font-size:2.1rem; font-weight:600; margin:.15rem 0 0; line-height:1}
+.lm-sub{font-style:italic; color:var(--ink-soft); margin:.15rem 0 0; font-size:1rem}
+.lm-actions{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.2rem}
+.badge{font-family:var(--sans); font-size:.66rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; padding:.32rem .6rem; border-radius:99px}
+.badge.free{background:#e7f0e4; color:#3c6b2f; border:1px solid #bcd6b3}
+.badge.paid{background:#f6e4cf; color:#9a5a18; border:1px solid #e2bd8c}
+.link-pill{
+  font-family:var(--sans); font-size:.74rem; font-weight:600; text-decoration:none;
+  padding:.4rem .8rem; border-radius:99px; border:1px solid var(--verm);
+  color:var(--verm); transition:.2s; white-space:nowrap;
+}
+.link-pill:hover{background:var(--verm); color:#fff}
+.link-pill.alt{border-color:var(--gold); color:var(--gold)}
+.link-pill.alt:hover{background:var(--gold); color:#fff}
+
+/* carousel */
+.carousel{position:relative; margin:1.5rem 0; border-radius:12px; overflow:hidden;
+  background:var(--parch-deep); aspect-ratio:16/9; border:1px solid var(--line)}
+.carousel-loading,.carousel-empty{
+  position:absolute; inset:0; display:grid; place-items:center; text-align:center;
+  font-family:var(--sans); font-size:.85rem; color:var(--ink-soft); padding:1rem;
+}
+.carousel-track{position:absolute; inset:0}
+.slide{position:absolute; inset:0; margin:0; opacity:0; transition:opacity .8s ease}
+.slide.active{opacity:1}
+.slide img{width:100%; height:100%; object-fit:cover}
+.slide figcaption{
+  position:absolute; left:0; right:0; bottom:0; padding:.5rem .8rem;
+  font-family:var(--sans); font-size:.68rem; color:#f3e8d2;
+  background:linear-gradient(0deg, rgba(20,14,8,.78), transparent);
+}
+.car-btn{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+  width:42px; height:42px; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(28,24,18,.55); color:#fff; font-size:1.7rem; line-height:1;
+  display:grid; place-items:center; transition:.2s; backdrop-filter:blur(2px);
+}
+.car-btn:hover{background:var(--verm)}
+.car-btn.prev{left:.7rem} .car-btn.next{right:.7rem}
+.car-dots{position:absolute; bottom:.7rem; left:50%; transform:translateX(-50%);
+  display:flex; gap:.4rem; z-index:3}
+.car-dots button{width:8px; height:8px; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(255,255,255,.5)}
+.car-dots button.on{background:var(--gold); transform:scale(1.3)}
+
+/* body text */
+.lm-body{display:grid; grid-template-columns:1fr 290px; gap:2rem; margin-top:.6rem}
+.block-label{font-family:var(--sans); font-size:.7rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--verm); font-weight:700; margin:1.4rem 0 .5rem}
+.lm-text p:first-of-type{margin-top:.2rem}
+.lm-text p{margin:0 0 1rem}
+.lm-aside{background:var(--parch); border:1px solid var(--line); border-radius:12px; padding:1.1rem 1.2rem;
+  align-self:start}
+.lm-aside .block-label{margin-top:0}
+.info-row{display:flex; flex-direction:column; padding:.5rem 0; border-bottom:1px dashed var(--line)}
+.info-row:last-of-type{border-bottom:0}
+.info-k{font-family:var(--sans); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--gold); font-weight:700}
+.info-v{font-size:.95rem; line-height:1.4}
+.map-cta{margin-top:.9rem}
+.map-cta a{font-family:var(--sans); font-size:.78rem; font-weight:600; text-decoration:none;
+  color:var(--verm)}
+.map-cta a:hover{text-decoration:underline}
+
+/* ---------- TRAIN STRIP ---------- */
+.train{max-width:var(--maxw); margin:3rem auto; padding:0 1.5rem}
+.train-inner{background:var(--night); color:#f3e8d2; border-radius:16px; padding:2.2rem 2rem;
+  box-shadow:var(--shadow)}
+.train-inner h2{font-family:var(--display); font-size:2rem; margin:0 0 .3rem; color:#fff; font-weight:600}
+.train-inner .sub{font-family:var(--sans); font-size:.74rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold-soft); margin-bottom:1.3rem}
+.train-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem}
+.train-card{background:rgba(255,255,255,.05); border:1px solid rgba(205,176,106,.25); border-radius:10px; padding:1rem}
+.train-card .t-k{font-family:var(--sans); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-soft)}
+.train-card .t-v{font-family:var(--display); font-size:1.5rem; color:#fff; font-weight:600; line-height:1.1; margin-top:.2rem}
+.train-card .t-n{font-size:.85rem; color:#d8c9a6; margin-top:.3rem}
+
+/* ---------- FOOTER ---------- */
+footer{text-align:center; padding:3rem 1.5rem 4rem; color:var(--ink-soft); font-size:.9rem}
+footer .sig{font-family:var(--display); font-style:italic; font-size:1.5rem; color:var(--verm); margin-bottom:.6rem}
+footer .fine{font-family:var(--sans); font-size:.72rem; letter-spacing:.03em; max-width:560px; margin:.8rem auto 0; line-height:1.6}
+footer a{color:var(--gold)}
+
+/* ---------- MOBILE FAB ---------- */
+#plan-fab{display:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:920px){
+  .shell{grid-template-columns:1fr}
+  #planner{
+    position:fixed; z-index:1000; left:1rem; right:1rem; bottom:1rem; top:auto;
+    max-height:72vh; overflow:auto; transform:translateY(130%); transition:transform .35s ease;
+  }
+  #planner.open{transform:translateY(0)}
+  #plan-fab{
+    display:flex; position:fixed; z-index:1001; right:1.1rem; bottom:1.1rem;
+    align-items:center; gap:.5rem; padding:.85rem 1.2rem; border:0; cursor:pointer;
+    background:var(--verm); color:#fff; border-radius:99px; box-shadow:var(--shadow);
+    font-family:var(--sans); font-weight:600; font-size:.85rem;
+  }
+  #plan-fab.active{background:var(--night)}
+  .lm-body{grid-template-columns:1fr}
+  .hero{background-attachment:scroll}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .landmark{padding:1.3rem 1.1rem 1.6rem}
+  .lm-num{width:52px; height:52px; font-size:2.2rem}
+  .lm-title h2{font-size:1.6rem}
+  #map{height:380px}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important; scroll-behavior:auto!important}
+  .hero{background-attachment:scroll}
+}

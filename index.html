@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avignon · Cité des Papes — ghid-documentar</title>
+<meta name="description" content="Ghid-documentar interactiv al Avignonului: istorie narată, hartă, carusele de imagini și un planificator live al zilei. Excursie de o zi din Nîmes.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Spectral:ital,wght@0,400;0,500;1,400&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">Ghid-documentar · Istorie & obiective</p>
+  <h1>AVIGNON<span class="accent">la Cité des Papes</span></h1>
+  <p class="hero-lede">Un parcurs narat prin orașul care, pentru o clipă din istorie, a fost capitala lumii catolice — piatră cu piatră, de la fastul papal la strada secretă cu roți de apă.</p>
+  <div class="hero-scroll">Coboară în oraș<span>↓</span></div>
+</header>
+
+<!-- INTRO -->
+<section class="intro">
+  <p class="kicker">Înainte de a intra în oraș</p>
+  <h2>Un colos de piatră aurie la cotitura Ronului</h2>
+  <p>Imaginează-ți că treci pe lângă o cotitură a fluviului Ron și, dincolo de plopi, se ridică un colos de piatră aurie. Nu e o catedrală. Nu e un castel obișnuit. Este cel mai mare palat gotic din lume, ridicat în mai puțin de douăzeci de ani de niște papi care, pentru o vreme, au mutat centrul creștinătății din Roma aici, în sudul Franței.</p>
+  <p class="pull">Timp de aproape șaptezeci de ani, în secolul al XIV-lea, aici locuiau papii. Aici se luau decizii care cutremurau regate. Pentru o clipă, Avignonul a fost centrul lumii.</p>
+  <p>La începutul anilor 1300, Roma era un cuib de violență și haos. În 1309, papa Clement al V-lea alege să se stabilească la Avignon. Ceea ce trebuia să fie temporar a devenit o epocă: nouă papi succesivi au domnit de aici, până în 1377, iar orașul s-a umplut de cardinali, bancheri și artiști. Ghidul de mai jos te poartă prin fiecare obiectiv — povestea, ce vezi, și informația practică. Folosește harta și panoul din dreapta ca să te încadrezi în zi.</p>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <p class="sec-label">Traseul zilei</p>
+  <h2>Orașul, dintr-o privire</h2>
+  <div id="map"></div>
+  <p class="map-hint">Numerele arată ordinea recomandată de vizitare. Apasă un pin pentru detalii · click pe hartă pentru zoom cu scroll.</p>
+</section>
+
+<!-- CONTENT + SIDEBAR -->
+<div class="shell">
+  <main class="content">
+    <h2 class="list-head">Cele nouă obiective</h2>
+    <p class="list-sub">În ordinea firească de mers — totul pe jos, în interiorul zidurilor</p>
+    <div id="landmarks"></div>
+  </main>
+
+  <!-- SIDEBAR / PLANNER -->
+  <aside id="planner" aria-label="Planificatorul zilei">
+    <div class="plan-head">
+      <div class="ph-top">
+        <h3>Unde ar trebui să fii</h3>
+        <span id="plan-clock">--:--</span>
+      </div>
+      <p id="plan-status">Se calculează…</p>
+      <div class="plan-bar"><div id="plan-bar-fill"></div></div>
+      <div id="plan-left"></div>
+    </div>
+    <ul id="plan-list"></ul>
+  </aside>
+</div>
+
+<!-- TRAIN -->
+<section class="train">
+  <div class="train-inner">
+    <h2>Cum ajungi: din Nîmes, dus-întors</h2>
+    <p class="sub">TER Nîmes Centre ↔ Avignon Centre · gară-centru</p>
+    <div class="train-grid">
+      <div class="train-card"><div class="t-k">Durată</div><div class="t-v">~30 min</div><div class="t-n">tren direct, fără schimbare</div></div>
+      <div class="train-card"><div class="t-k">Dus recomandat</div><div class="t-v">~08:00</div><div class="t-n">ajungi pentru Palat la 9:00</div></div>
+      <div class="train-card"><div class="t-k">Întors</div><div class="t-v">18:35 / 19:43</div><div class="t-n">plecări utile de seară</div></div>
+      <div class="train-card"><div class="t-k">Bilete</div><div class="t-v">de la ~8 €</div><div class="t-n"><a href="https://www.sncf-connect.com/" target="_blank" rel="noopener" style="color:#cdb06a">SNCF Connect ↗</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="sig">Bon voyage à Avignon.</div>
+  <div>Avignonul nu se vizitează în grabă — dă-i o zi întreagă.</div>
+  <p class="fine">
+    Program și tarife valabile pentru sezonul 2026; verifică mereu site-urile oficiale înainte de plecare, întrucât se pot modifica.
+    Imaginile din carusele sunt încărcate automat din <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> și aparțin autorilor lor.
+    Hartă © OpenStreetMap & CARTO. Pagină statică, găzduibilă pe GitHub Pages.
+    © <span id="year"></span>
+  </p>
+</footer>
+
+<button id="plan-fab" aria-label="Deschide planificatorul zilei">🕑 Planul zilei</button>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
